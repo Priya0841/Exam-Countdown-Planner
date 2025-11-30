@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Exam Countdown Planner - Track your upcoming exams with visual countdowns">
+    <title>Exam Countdown Planner</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <h1>Exam Countdown Planner</h1>
+        <button id="theme-toggle" class="theme-toggle" aria-label="Toggle dark mode">
+            <span class="theme-icon">🌙</span>
+        </button>
+    </header>
+
+    <main>
+        <section class="input-section">
+            <form id="exam-form" class="exam-form">
+                <div class="form-group">
+                    <label for="exam-name">Exam Name</label>
+                    <input 
+                        type="text" 
+                        id="exam-name" 
+                        name="exam-name" 
+                        placeholder="Enter exam name"
+                        required
+                        maxlength="100"
+                        aria-required="true"
+                    >
+                </div>
+                
+                <div class="form-group">
+                    <label for="exam-date">Exam Date</label>
+                    <input 
+                        type="date" 
+                        id="exam-date" 
+                        name="exam-date"
+                        required
+                        aria-required="true"
+                    >
+                </div>
+                
+                <button type="submit" class="btn btn-primary">Add Exam</button>
+                
+                <div id="error-message" class="error-message" role="alert" aria-live="polite"></div>
+            </form>
+        </section>
+
+        <section class="exam-list-section">
+            <div id="exam-list" class="exam-list">
+                <!-- Exam cards will be dynamically inserted here -->
+                <div class="empty-state">
+                    <p>No exams added yet. Add your first exam to get started!</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <button id="export-btn" class="btn btn-secondary">
+            <span>📥</span> Export Schedule
+        </button>
+    </footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
